@@ -1,0 +1,17 @@
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        #Frequency counter
+        if len(s) != len(t):
+            return False 
+        count = dict()
+        for char in s:
+            count[char] = count.get(char,0) + 1
+
+        for char in t:
+            if count.get(char) == None or count.get(char) == 0:
+                return False
+            
+            count[char] = count.get(char)-1
+        
+
+        return True
